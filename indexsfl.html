@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informes Financieros - Asociación de Colonos Santa Fe Living">
+  <title>Informes Financieros - Santa Fe Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #6b5c3e;
+      --ink: #221c10;
+      --card: #fffdf8;
+      --bg: #f8f5ed;
+      --border: #e8dfc8;
+      --muted: #8a7961;
+      --red: #c44536;
+      --green: #3d5c35;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--gold) 0%, #8a7355 100%);
+      color: var(--card);
+      padding: 60px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(107, 92, 62, 0.2);
+    }
+    
+    .logo-container {
+      margin-bottom: 20px;
+    }
+    
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      background: var(--card);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .subtitle {
+      font-size: clamp(16px, 3vw, 20px);
+      opacity: 0.95;
+      font-weight: 400;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      flex: 1;
+    }
+    
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 4vw, 32px);
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+    
+    .intro p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .report-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .report-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(107, 92, 62, 0.15);
+      border-color: var(--gold);
+    }
+    
+    .report-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold) 0%, #8a7355 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    
+    .report-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .report-date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+    
+    .report-description {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--card);
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    
+    .btn:hover {
+      background: #5a4a2e;
+      transform: translateX(3px);
+    }
+    
+    .footer {
+      background: var(--gold);
+      color: var(--card);
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+    
+    .footer p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        padding: 40px 20px;
+      }
+      
+      .container {
+        padding: 40px 15px;
+      }
+      
+      .reports-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .report-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-container">
+      <div class="logo">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQdHx0fHRsdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR3/2wBDAR0XFyAeIRshGxshIx4hISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISH/wAARCAH0Ac8DASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAAECAwQFBgf/xAA8EAABAwMCBAQEBAUDBAMBAAABAAIRAwQSITEFQVFhBhMicYGRobEUI8HRMkJy4fAVUmKCkqLxB0PSM//..." alt="Santa Fe Living">
+      </div>
+    </div>
+    <h1>Informes Financieros</h1>
+    <p class="subtitle">Asociación de Colonos Santa Fe Living</p>
+  </div>
+
+  <div class="container">
+    <div class="intro">
+      <h2>Reportes Mensuales</h2>
+      <p>Accede a los informes financieros mensuales con información detallada sobre ingresos, egresos, recaudación y estado de cartera.</p>
+    </div>
+
+    <div class="reports-grid">
+      <a href="dashboard_financiero_feb2026.html" class="report-card">
+        <div class="report-icon">📊</div>
+        <h3>Febrero 2026</h3>
+        <p class="report-date">Fecha de corte: 28 / 02 / 2026</p>
+        <p class="report-description">Informe financiero completo con análisis de flujo de efectivo, egresos ordinarios y extraordinarios, estado de recaudación y detalle de cartera vencida.</p>
+        
+        <div class="report-stats">
+          <div class="stat">
+            <span class="stat-value">$574K</span>
+            <span class="stat-label">Saldo Final</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">$268K</span>
+            <span class="stat-label">Saldo Disponible</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" style="color: var(--red);">12.96%</span>
+            <span class="stat-label">Morosidad</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">4 Páginas</span>
+            <span class="stat-label">Reporte Completo</span>
+          </div>
+        </div>
+        
+        <span class="btn">Ver Informe Completo →</span>
+      </a>
+
+      <!-- Puedes agregar más reportes aquí -->
+      <div class="report-card" style="opacity: 0.6; pointer-events: none;">
+        <div class="report-icon">📋</div>
+        <h3>Marzo 2026</h3>
+        <p class="report-date">Próximamente</p>
+        <p class="report-description">El informe del mes de marzo estará disponible próximamente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 Asociación de Colonos Santa Fe Living. Todos los derechos reservados.</p>
+    <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">Generado el 4 de marzo de 2026</p>
+  </div>
+</body>
+</html>
